@@ -39,10 +39,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_name = update.effective_user.first_name
     keyboard = [
         [InlineKeyboardButton("✨ Kabar Gembira", callback_data='kabar_gembira'),
-         InlineKeyboardButton("🔥 Peringatan Azab", callback_data='azab')],
+         InlineKeyboardButton("⚠️ Peringatan Azab", callback_data='azab')],
         [InlineKeyboardButton("🌿 Nasehat Akhlak", callback_data='nasehat'),
-         InlineKeyboardButton("🤍 Ketenangan Hati", callback_data='ketenangan')],
-        [InlineKeyboardButton("💪 Sabar & Ujian", callback_data='sabar'),
+         InlineKeyboardButton("🕊️ Ketenangan Hati", callback_data='ketenangan')],
+        [InlineKeyboardButton("🪨 Sabar & Ujian", callback_data='sabar'),
          InlineKeyboardButton("🤲 Doa Pilihan", callback_data='doa')]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
@@ -61,7 +61,7 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.edit_message_text(text=hasil_ayat, reply_markup=query.message.reply_markup, parse_mode='Markdown')
 
 if __name__ == '__main__':
-    print("--- V-WARRIOR BOT LIVE ON RENDER ---")
+    print("--- V-WARRIOR BOT LIVE ON PYTHONANYWHERE ---")
     app = Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(button))
